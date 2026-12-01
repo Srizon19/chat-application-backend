@@ -48,7 +48,8 @@ const server = app.listen(PORT,'0.0.0.0', ()=>{
 const io = require('socket.io')(server, {
     pingTimeout: 60000,
     cors:{
-        origin: process.env.CLIENT_ORIGIN,
+        origin: [process.env.CLIENT_ORIGIN],
+        credentials: true
     }
 })
 
